@@ -53,6 +53,21 @@ public class TestDualizeVisitor extends Assignment {
 		Color[] clrs = { Color.blue, Color.red, Color.green, Color.cyan, Color.yellow, Color.black, 
 				Color.blue, Color.red, Color.green, Color.cyan, Color.yellow,Color.black
 		};
+		
+		if (false)	{
+			IndexedLineSetFactory ilsf = IndexedLineSetUtility.circleFactory(3, 0, 0, 1);
+		      double sq3 = Math.sqrt(3.0)/2;
+		      // const ilsf = new IndexedLineSetFactory();
+		      // ilsf.setVertexCount(3);
+		      // ilsf.setVertexCoordinates([[.5, sq3, 0, 1], [-.5, sq3, 0, 1], [0, -1, 0, 1]]);
+		      ilsf.setEdgeCount(3);
+		      ilsf.setEdgeIndices(new int[][]{{0,1},{1,2},{2,0}});
+		      ilsf.setVertexColors(new Color[]{Color.RED, Color.GREEN, Color.BLUE});
+		      ilsf.setEdgeColors(new Color[]{Color.BLUE, Color.RED, Color.GREEN});
+		      ilsf.update();
+		      standardSGC.setGeometry(ilsf.getIndexedLineSet());
+		  
+		} else {
 		for (int i = 0; i<7; ++i)	{
 			childSGC = SceneGraphUtility.createFullSceneGraphComponent();
 			standardSGC.addChild(childSGC);
@@ -69,6 +84,7 @@ public class TestDualizeVisitor extends Assignment {
 					edgesize = 12 / i;
 				} else edgesize = 12;
 				edgec = 12 / edgesize;
+				System.err.println(i+" edgec = "+edgec);
 				int[][] edges = new int[edgec][edgesize+1];
 				Color[] ecolors = new Color[edgec];
 				int skip = (edgec == 1) ?  i : edgec;
@@ -92,9 +108,10 @@ public class TestDualizeVisitor extends Assignment {
 			childSGC.setGeometry(circle.getIndexedLineSet());
 			childSGC.setName("standardSGC");
 		}
+		}
 		dualSGC = DualizeSceneGraph.dualize(standardSGC);
 		dualSGC.getAppearance().setAttribute(GeometryUtility.BOUNDING_BOX, Rectangle3D.EMPTY_BOX);
-		updateVisible();
+//		updateVisible();
 		final SceneGraphComponent dummySGC = SceneGraphUtility.createFullSceneGraphComponent("dummy");
 		dummySGC.getAppearance().setAttribute(CommonAttributes.EDGE_DRAW, false);
 		dummySGC.getAppearance().setAttribute(CommonAttributes.VERTEX_DRAW, false);
@@ -120,8 +137,8 @@ public class TestDualizeVisitor extends Assignment {
 	@Override
 	public void display() {
 		super.display();
-		viewer.getSceneRoot().getAppearance().setAttribute("backgroundColor", Color.white);
-		((Component) viewer.getViewingComponent()).addKeyListener( new KeyAdapter()	{
+		this.viewer.getSceneRoot().getAppearance().setAttribute("backgroundColor", Color.white);
+		((Component) this.viewer.getViewingComponent()).addKeyListener( new KeyAdapter()	{
 
 			public void keyPressed(KeyEvent e)	{ 
 				switch(e.getKeyCode())	{
@@ -167,7 +184,7 @@ public class TestDualizeVisitor extends Assignment {
 		standardSGC.setVisible((showWhich & 1) != 0);
 		dualSGC.setVisible((showWhich & 2) != 0);
 	}
-
+	
 	public static void main(String[] args) {
 		new TestDualizeVisitor().display();
 	}

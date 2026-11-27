@@ -103,6 +103,7 @@ public class LinePencilFactory {
 		pluckerLines = new double[numLines][];
 		if (pluckerLinesSet == null) computeLines();
 		else pluckerLines = pluckerLinesSet;
+		System.err.println("pluecker lines = "+Rn.toString(pluckerLines));
 		int foo = 0;
 		for (int i = 0; i<numLines; ++i)	{
 			foo = i*(numberJoints);
@@ -185,6 +186,7 @@ public class LinePencilFactory {
 		lpf.plane = PlueckerLineGeometry.intersectionPlane(lpf.plane, line0, line1);
 		lpf.line0 = line0;
 		lpf.line1 = line1;
+		System.err.println("point: "+Rn.toString(lpf.point)+" l0: "+Rn.toString(line0)+" l1: "+Rn.toString(line1));
 //		lpf.update();
 		return lpf;
 	}
