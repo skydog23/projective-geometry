@@ -82,7 +82,7 @@ public class TestNearRect extends Assignment {
 	@Override
 	public SceneGraphComponent getContent() {
 		theWorld = SceneGraphUtility.createFullSceneGraphComponent("world");
-		theWorld.setGeometry(Primitives.coloredCube());
+		//theWorld.setGeometry(Primitives.coloredCube());
 		return theWorld;
 	}
 	SceneGraphComponent frontwindow;
