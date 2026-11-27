@@ -31,7 +31,7 @@ import de.jreality.shader.CommonAttributes;
 import de.jreality.util.Rectangle3D;
 import de.jreality.util.SceneGraphUtility;
 
-public class TestDualizeVisitor extends JSRApp {
+public class TestDualizeVisitor extends Assignment {
 
 	private SceneGraphComponent standardSGC, dualSGC;
 	int showWhich = 1, which = 0;

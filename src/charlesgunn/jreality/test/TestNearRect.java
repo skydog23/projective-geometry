@@ -7,6 +7,7 @@ import javax.swing.JColorChooser;
 import javax.swing.JMenuBar;
 
 import charlesgunn.jreality.geometry.FrontWindow;
+import charlesgunn.jreality.viewer.Assignment;
 import charlesgunn.jreality.viewer.LoadableScene;
 import charlesgunn.jreality.viewer.PluginSceneLoader;
 import de.jreality.geometry.IndexedFaceSetFactory;
@@ -24,7 +25,7 @@ import de.jreality.scene.tool.ToolContext;
 import de.jreality.shader.CommonAttributes;
 import de.jreality.util.SceneGraphUtility;
 
-public class TestNearRect extends LoadableScene {
+public class TestNearRect extends Assignment {
 
 	public class MouseOverTool extends AbstractTool {
 		int faceNumber = -1;
@@ -79,7 +80,7 @@ public class TestNearRect extends LoadableScene {
 		}
 	};
 	@Override
-	public SceneGraphComponent makeWorld() {
+	public SceneGraphComponent getContent() {
 		theWorld = SceneGraphUtility.createFullSceneGraphComponent("world");
 		theWorld.setGeometry(Primitives.coloredCube());
 		return theWorld;
@@ -115,8 +116,9 @@ public class TestNearRect extends LoadableScene {
 	}
 	Viewer v;
 	@Override
-	public void customize(JMenuBar menuBar, PluginSceneLoader psl ) {
-		v = psl.getViewer();
+	public void display() {
+		super.display();
+		v = this.getJrviewer().getViewer();
 		attachToViewer(v);
 //		v.getSceneRoot().getAppearance().setAttribute(CommonAttributes.BACKGROUND_COLORS, bcolors);
 	}
@@ -154,5 +156,9 @@ public class TestNearRect extends LoadableScene {
 	private Color doubleToColor(double[] src)	{
 		if (src.length >= 4) return new Color((float)src[0], (float)src[1], (float) src[2], (float) src[3]);
 		else return new Color((float)src[0], (float)src[1], (float) src[2]);
+	}
+	
+	public static void main(String[] args) {
+		new TestNearRect().display();
 	}
 }
