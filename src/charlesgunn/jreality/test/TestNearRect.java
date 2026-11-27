@@ -4,14 +4,10 @@ import java.awt.Color;
 import java.awt.Component;
 
 import javax.swing.JColorChooser;
-import javax.swing.JMenuBar;
 
 import charlesgunn.jreality.geometry.FrontWindow;
 import charlesgunn.jreality.viewer.Assignment;
-import charlesgunn.jreality.viewer.LoadableScene;
-import charlesgunn.jreality.viewer.PluginSceneLoader;
 import de.jreality.geometry.IndexedFaceSetFactory;
-import de.jreality.geometry.Primitives;
 import de.jreality.math.P3;
 import de.jreality.math.Rn;
 import de.jreality.scene.Appearance;
